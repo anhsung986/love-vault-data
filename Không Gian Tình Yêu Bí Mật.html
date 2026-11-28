@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Không Gian Bí Mật Của Chúng Ta ❤️</title>
+    <!-- Font chữ lãng mạn và hiện đại từ Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. BIẾN MÀU SẮC & THIẾT LẬP NỀN TẢNG (PURE CSS)
+           ========================================================================== */
+        :root {
+            --bg-rose-light: #fff0f3;
+            --bg-rose-mid: #ffccd5;
+            --bg-cream: #fff8f9;
+            --primary: #e63946;
+            --primary-dark: #c9184a;
+            --soft-pink: #ff758f;
+            --wine: #590d22;
+            --wine-muted: rgba(89, 13, 34, 0.72);
+            --glass: rgba(255, 255, 255, 0.78);
+            --glass-strong: rgba(255, 255, 255, 0.92);
+            --border-glass: rgba(255, 255, 255, 0.9);
+            --border-rose: rgba(255, 117, 143, 0.28);
+            --shadow-card: 0 20px 45px -15px rgba(201, 24, 74, 0.16);
+            --shadow-btn: 0 12px 24px -8px rgba(230, 57, 70, 0.42);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--wine);
+            background: linear-gradient(135deg, var(--bg-rose-light) 0%, var(--bg-cream) 52%, var(--bg-rose-mid) 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .font-romantic {
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+            color: inherit;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        button:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        /* ==========================================================================
+           2. HIỆU ỨNG TRÁI TIM BAY NỀN
+           ========================================================================== */
+        #hearts-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -40px;
+            opacity: 0;
+            user-select: none;
+            animation: floatHeart linear forwards;
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            18% {
+                opacity: 0.45;
+            }
+            82% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-108vh) rotate(360deg) scale(1.15);
+                opacity: 0;
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            14% { transform: scale(1.14); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.14); }
+        }
+
+        @keyframes shakeCard {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* ==========================================================================
+           3. LỚP KÍNH MỜ & MÀN HÌNH KHÓA ĐĂNG NHẬP
+           ========================================================================== */
+        .glass-panel {
+            background: var(--glass);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-glass);
+            border-radius: 28px;
+            box-shadow: var(--shadow-card);
+        }
+
+        #lock-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 40;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: radial-gradient(circle at top right, #ffe5ec, #ffc2d1, #ffb3c6);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        #lock-screen.is-hidden {
+            opacity: 0;
+            transform: scale(1.05);
+            pointer-events: none;
+        }
+
+        .lock-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 36px 28px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .lock-card.shake {
+            animation: shakeCard 0.45s ease;
+        }
+
+        .lock-badge {
+            width: 68px;
+            height: 68px;
+            margin: 0 auto 20px;
+            border-radius: 22px;
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: var(--shadow-btn);
+            animation: heartbeat 2.2s infinite;
+        }
+
+        .lock-title {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--wine);
+            margin-bottom: 8px;
+        }
+
+        .lock-subtitle {
+            font-size: 14px;
+            color: var(--wine-muted);
+            margin-bottom: 26px;
+        }
+
+        .input-group {
+            text-align: left;
+            margin-bottom: 18px;
+        }
+
+        .input-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            padding: 0 4px;
+        }
+
+        .status-pill {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--primary-dark);
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .passcode-field {
+            width: 100%;
+            padding: 15px 48px 15px 18px;
+            border-radius: 18px;
+            border: 2px solid var(--border-rose);
+            background: var(--glass-strong);
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            letter-spacing: 0.18em;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .passcode-field::placeholder {
+            letter-spacing: normal;
+            font-weight: 400;
+            font-size: 14px;
+            color: #c98a9b;
+        }
+
+        .passcode-field:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(230, 57, 70, 0.14);
+        }
+
+        .toggle-eye-btn {
+            position: absolute;
+            right: 12px;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: #9e475d;
+            transition: background 0.2s ease;
+        }
+
+        .toggle-eye-btn:hover {
+            background: rgba(255, 117, 143, 0.15);
+        }
+
+        .alert-box {
+            margin-bottom: 16px;
+            padding: 11px 14px;
+            border-radius: 14px;
+            font-size: 13px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .alert-error {
+            background: #ffe3e8;
+            color: #9b111e;
+            border: 1px solid #f8b4c0;
+        }
+
+        .alert-success {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #86efac;
+        }
+
+        .alert-info {
+            background: #fff3cd;
+            color: #854d0e;
+            border: 1px solid #fde68a;
+        }
+
+        .primary-btn {
+            width: 100%;
+            padding: 15px 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 600;
+            box-shadow: var(--shadow-btn);
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+
+        .primary-btn:hover:not(:disabled) {
+            filter: brightness(1.04);
+            transform: translateY(-1px);
+        }
+
+        .primary-btn:active:not(:disabled) {
+            transform: scale(0.98);
+        }
+
+        /* ==========================================================================
+           4. KHÔNG GIAN CHÍNH SAU KHI MỞ KHÓA & ĐIỀU HƯỚNG TAB
+           ========================================================================== */
+        #vault-app {
+            display: none;
+            position: relative;
+            z-index: 10;
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px 16px 56px;
+            opacity: 0;
+            transform: translateY(16px);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+
+        #vault-app.is-visible {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 14px;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 20px;
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+
+        .brand-title {
+            font-size: 18px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .lock-action-btn {
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #ffe3e8;
+            color: var(--primary-dark);
+            font-size: 13px;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: background 0.2s ease, color 0.2s ease;
+        }
+
+        .lock-action-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        /* Hero & Đồng hồ đếm thời gian yêu nhau */
+        .hero-card {
+            padding: 32px 22px;
+            text-align: center;
+            margin-bottom: 22px;
+        }
+
+        .welcome-chip {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 14px;
+            box-shadow: 0 8px 18px -6px rgba(230, 57, 70, 0.45);
+        }
+
+        .hero-heading {
+            font-size: clamp(28px, 5vw, 44px);
+            font-weight: 700;
+            color: var(--wine);
+            margin-bottom: 8px;
+        }
+
+        .hero-sub {
+            font-size: 14px;
+            color: var(--wine-muted);
+            margin-bottom: 28px;
+        }
+
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .timer-box {
+            background: var(--glass-strong);
+            border: 1px solid var(--border-rose);
+            border-radius: 20px;
+            padding: 18px 10px;
+            box-shadow: 0 8px 20px -12px rgba(201, 24, 74, 0.2);
+        }
+
+        .timer-number {
+            font-size: clamp(26px, 4.5vw, 42px);
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1.15;
+        }
+
+        .timer-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--wine-muted);
+            margin-top: 6px;
+        }
+
+        /* Thanh Tabs điều hướng 3 mục: Thư Tình, Dòng Thời Gian, Lời Chúc */
+        .tabs-nav {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 8px;
+            border-radius: 22px;
+            margin-bottom: 22px;
+        }
+
+        .tab-btn {
+            padding: 12px 14px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--wine-muted);
+            transition: all 0.25s ease;
+            text-align: center;
+        }
+
+        .tab-btn:hover {
+            color: var(--wine);
+            background: rgba(255, 255, 255, 0.55);
+        }
+
+        .tab-btn.is-active {
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            box-shadow: 0 8px 18px -6px rgba(230, 57, 70, 0.45);
+        }
+
+        .tab-panel {
+            display: none;
+            padding: 28px 22px;
+        }
+
+        .tab-panel.is-active {
+            display: block;
+        }
+
+        .section-head {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            margin-bottom: 22px;
+        }
+
+        .section-title {
+            font-size: 26px;
+            font-weight: 700;
+        }
+
+        .section-desc {
+            font-size: 13px;
+            color: var(--wine-muted);
+        }
+
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .soft-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #ffe5ec;
+            color: var(--wine);
+            font-size: 13px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .soft-btn:hover:not(:disabled) {
+            background: #ffc2d1;
+        }
+
+        .solid-pill-btn {
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 8px 16px -6px rgba(230, 57, 70, 0.4);
+        }
+
+        /* ==========================================================================
+           5. TAB THƯ TÌNH & FORM CẬP NHẬT
+           ========================================================================== */
+        .editor-card {
+            background: var(--glass-strong);
+            border: 1px solid var(--border-rose);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .field-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--wine);
+            margin-bottom: 6px;
+        }
+
+        .field-input, .field-textarea, .field-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            border: 1.5px solid var(--border-rose);
+            background: #ffffff;
+            font-size: 14px;
+            color: var(--wine);
+            transition: border-color 0.2s ease;
+        }
+
+        .field-input:focus, .field-textarea:focus, .field-select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .field-textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        .form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .letter-paper {
+            background-color: #fffdfa;
+            background-image: linear-gradient(#f3e6e9 1px, transparent 1px);
+            background-size: 100% 32px;
+            line-height: 32px;
+            border: 1px solid var(--border-rose);
+            border-radius: 22px;
+            padding: 26px 24px;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-size: 17px;
+            box-shadow: inset 0 2px 10px rgba(201, 24, 74, 0.05);
+        }
+
+        .letter-paper p {
+            margin-bottom: 16px;
+        }
+
+        .letter-signature {
+            text-align: right;
+            font-style: normal;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-top: 12px;
+            margin-bottom: 0;
+        }
+
+        /* ==========================================================================
+           6. TAB DÒNG THỜI GIAN KỶ NIỆM (TIMELINE)
+           ========================================================================== */
+        .timeline-wrap {
+            position: relative;
+            max-width: 740px;
+            margin: 12px auto 0;
+            padding: 8px 0;
+        }
+
+        .timeline-axis {
+            position: absolute;
+            left: 20px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--soft-pink), var(--primary), transparent);
+        }
+
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 52px;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 6px;
+            top: 16px;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--soft-pink));
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            border: 3px solid #ffffff;
+            box-shadow: 0 4px 10px rgba(230, 57, 70, 0.28);
+        }
+
+        .timeline-card {
+            background: var(--glass-strong);
+            border: 1px solid var(--border-rose);
+            border-radius: 18px;
+            padding: 16px 18px;
+        }
+
+        .timeline-tag {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+        }
+
+        .timeline-heading {
+            font-size: 18px;
+            font-weight: 700;
+            margin: 2px 0 4px;
+        }
+
+        .timeline-text {
+            font-size: 14px;
+            color: var(--wine-muted);
+        }
+
+        .timeline-add-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        /* ==========================================================================
+           7. TAB HỘP LỜI CHÚC & ĐIỀU ƯỚC
+           ========================================================================== */
+        .wish-form {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            max-width: 680px;
+            margin: 0 auto 24px;
+        }
+
+        .wish-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .wish-author-select {
+            flex: 0 0 150px;
+        }
+
+        .wish-text-input {
+            flex: 1 1 220px;
+        }
+
+        .wishes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+        }
+
+        .wish-card {
+            background: var(--glass-strong);
+            border: 1px solid var(--border-rose);
+            border-radius: 20px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+            box-shadow: 0 8px 20px -14px rgba(201, 24, 74, 0.25);
+        }
+
+        .wish-quote {
+            font-size: 14px;
+            color: var(--wine);
+        }
+
+        .wish-meta {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--primary-dark);
+            border-top: 1px solid rgba(255, 117, 143, 0.18);
+            padding-top: 10px;
+        }
+
+        .wish-author {
+            font-weight: 700;
+        }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 24px 12px;
+            font-size: 14px;
+            color: var(--wine-muted);
+        }
+
+        .vault-footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--wine-muted);
+        }
+
+        .is-hidden {
+            display: none !important;
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE CHO ĐIỆN THOẠI & MÀN HÌNH LỚN
+           ========================================================================== */
+        @media (max-width: 640px) {
+            .timer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .tabs-nav {
+                grid-template-columns: 1fr;
+            }
+
+            .wishes-grid, .timeline-add-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .wish-author-select {
+                flex: 1 1 100%;
+            }
+
+            .letter-paper {
+                padding: 20px 16px;
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Lớp trái tim bay nền -->
+    <div id="hearts-layer" aria-hidden="true"></div>
+
+    <!-- ======================================================================
+         MÀN HÌNH KHÓA MỘT MẬT MÃ (KHÔNG HIỂN THỊ NÚT/Ô CẤU HÌNH URL)
+         ====================================================================== -->
+    <section id="lock-screen" aria-label="Màn hình khóa">
+        <div id="lock-card" class="glass-panel lock-card">
+            <div class="lock-badge" aria-hidden="true">❤️</div>
+            <h1 class="lock-title">Cánh Cửa Bí Mật</h1>
+            <p class="lock-subtitle">Nhập mật mã của Anh hoặc của Em để mở khóa không gian chung.</p>
+
+            <form id="unlock-form" autocomplete="off">
+                <div class="input-group">
+                    <div class="input-meta">
+                        <label for="passcode-input">Mật mã truy cập</label>
+                        <span id="passcode-status" class="status-pill">Chờ nhập mã</span>
+                    </div>
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="passcode-input"
+                            class="passcode-field"
+                            placeholder="Nhập mật mã..."
+                            required
+                        >
+                        <button
+                            type="button"
+                            id="toggle-passcode-visibility"
+                            class="toggle-eye-btn"
+                            aria-label="Hiện hoặc ẩn mật mã"
+                            title="Hiện hoặc ẩn mật mã"
+                        >
+                            👁️
+                        </button>
+                    </div>
+                </div>
+
+                <div id="lock-feedback" class="alert-box alert-error is-hidden" role="alert"></div>
+
+                <button type="submit" id="unlock-submit-btn" class="primary-btn">
+                    Mở Không Gian Yêu Thương ✨
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ======================================================================
+         KHÔNG GIAN CHÍNH SAU KHI MỞ KHÓA
+         ====================================================================== -->
+    <main id="vault-app">
+        <!-- Thanh trên cùng -->
+        <header class="glass-panel top-bar">
+            <div id="couple-header-title" class="brand-title font-romantic">Anh &amp; Em</div>
+            <button type="button" id="lock-vault-btn" class="lock-action-btn">🔒 Khóa lại</button>
+        </header>
+
+        <!-- Đồng hồ đếm thời gian yêu nhau thực tế -->
+        <section class="glass-panel hero-card" aria-label="Đồng hồ thời gian bên nhau">
+            <div>
+                <span id="welcome-message" class="welcome-chip">✨ Chào mừng quay trở lại ❤️</span>
+            </div>
+            <h2 class="hero-heading">Mỗi Giây Phút Bên Nhau</h2>
+            <p id="start-date-caption" class="hero-sub">Đang tính toán khoảng thời gian ngọt ngào...</p>
+
+            <div class="timer-grid">
+                <div class="timer-box">
+                    <div id="days-val" class="timer-number font-romantic">0</div>
+                    <div class="timer-label">Ngày</div>
+                </div>
+                <div class="timer-box">
+                    <div id="hours-val" class="timer-number font-romantic">00</div>
+                    <div class="timer-label">Giờ</div>
+                </div>
+                <div class="timer-box">
+                    <div id="minutes-val" class="timer-number font-romantic">00</div>
+                    <div class="timer-label">Phút</div>
+                </div>
+                <div class="timer-box">
+                    <div id="seconds-val" class="timer-number font-romantic">00</div>
+                    <div class="timer-label">Giây</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Thông báo trạng thái đồng bộ dữ liệu -->
+        <div id="vault-status-banner" class="alert-box alert-info is-hidden" role="status"></div>
+
+        <!-- Thanh 3 Tab: Thư tình, Dòng thời gian, Lời chúc -->
+        <nav class="glass-panel tabs-nav" role="tablist" aria-label="Các mục không gian tình yêu">
+            <button type="button" id="tab-btn-letter" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="letter">
+                💌 Thư Tình
+            </button>
+            <button type="button" id="tab-btn-timeline" class="tab-btn" role="tab" aria-selected="false" data-tab="timeline">
+                🕰️ Dòng Thời Gian
+            </button>
+            <button type="button" id="tab-btn-wishes" class="tab-btn" role="tab" aria-selected="false" data-tab="wishes">
+                🎁 Lời Chúc
+            </button>
+        </nav>
+
+        <!-- TAB 1: THƯ TÌNH -->
+        <section id="tab-panel-letter" class="glass-panel tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-letter">
+            <div class="section-head">
+                <div>
+                    <h3 class="section-title">Bức Thư Giấu Kín</h3>
+                    <p class="section-desc">Những lời thương gửi riêng cho nhau</p>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="toggle-letter-editor-btn" class="soft-btn">✍️ Sửa thư</button>
+                    <button type="button" id="reload-letter-btn" class="soft-btn">↻ Tải lại</button>
+                </div>
+            </div>
+
+            <div id="letter-editor" class="editor-card is-hidden">
+                <form id="letter-form" class="form-stack">
+                    <div>
+                        <label for="letter-greeting-input" class="field-label">Lời mở đầu</label>
+                        <input type="text" id="letter-greeting-input" class="field-input" required>
+                    </div>
+                    <div>
+                        <label for="letter-body-input" class="field-label">Nội dung thư (mỗi đoạn cách nhau một dòng trống)</label>
+                        <textarea id="letter-body-input" class="field-textarea" required></textarea>
+                    </div>
+                    <div>
+                        <label for="letter-signature-input" class="field-label">Chữ ký</label>
+                        <input type="text" id="letter-signature-input" class="field-input" required>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" id="save-letter-btn" class="solid-pill-btn">💾 Lưu bức thư</button>
+                        <button type="button" id="cancel-letter-btn" class="soft-btn">Hủy</button>
+                    </div>
+                </form>
+            </div>
+
+            <article id="letter-paper" class="letter-paper"></article>
+        </section>
+
+        <!-- TAB 2: DÒNG THỜI GIAN -->
+        <section id="tab-panel-timeline" class="glass-panel tab-panel" role="tabpanel" aria-labelledby="tab-btn-timeline">
+            <div class="section-head">
+                <div>
+                    <h3 class="section-title">Dấu Ấn Kỷ Niệm</h3>
+                    <p class="section-desc">Những cột mốc đáng nhớ trên hành trình của hai đứa</p>
+                </div>
+                <div class="btn-group">
+                    <button type="button" id="toggle-timeline-form-btn" class="soft-btn">➕ Thêm mốc</button>
+                    <button type="button" id="reload-timeline-btn" class="soft-btn">↻ Tải lại</button>
+                </div>
+            </div>
+
+            <div id="timeline-editor" class="editor-card is-hidden">
+                <form id="timeline-form" class="form-stack">
+                    <div class="timeline-add-grid">
+                        <div>
+                            <label for="timeline-label-input" class="field-label">Thời gian / Nhãn</label>
+                            <input type="text" id="timeline-label-input" class="field-input" placeholder="Ví dụ: Tháng 03/2024" required>
+                        </div>
+                        <div>
+                            <label for="timeline-icon-input" class="field-label">Biểu tượng</label>
+                            <input type="text" id="timeline-icon-input" class="field-input" value="🌸" maxlength="6">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="timeline-title-input" class="field-label">Tiêu đề kỷ niệm</label>
+                        <input type="text" id="timeline-title-input" class="field-input" placeholder="Ví dụ: Buổi hẹn hò đầu tiên..." required>
+                    </div>
+                    <div>
+                        <label for="timeline-desc-input" class="field-label">Mô tả ngắn</label>
+                        <textarea id="timeline-desc-input" class="field-textarea" placeholder="Lưu giữ cảm xúc của khoảnh khắc đó..." required></textarea>
+                    </div>
+                    <div class="btn-group">
+                        <button type="submit" id="save-timeline-btn" class="solid-pill-btn">💾 Lưu dòng thời gian</button>
+                        <button type="button" id="cancel-timeline-btn" class="soft-btn">Hủy</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="timeline-wrap">
+                <div class="timeline-axis" aria-hidden="true"></div>
+                <div id="timeline-list" class="timeline-list"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: LỜI CHÚC -->
+        <section id="tab-panel-wishes" class="glass-panel tab-panel" role="tabpanel" aria-labelledby="tab-btn-wishes">
+            <div class="section-head">
+                <div>
+                    <h3 class="section-title">Hộp Lời Chúc &amp; Điều Ước</h3>
+                    <p class="section-desc">Gửi lời nhắn yêu thương hoặc điều ước muốn làm cùng nhau</p>
+                </div>
+                <button type="button" id="reload-wishes-btn" class="soft-btn">↻ Tải lại</button>
+            </div>
+
+            <form id="wish-form" class="wish-form">
+                <div class="wish-row">
+                    <select id="wish-author" class="field-select wish-author-select" aria-label="Người gửi lời chúc">
+                        <option value="Anh">Từ: Anh 💙</option>
+                        <option value="Em">Từ: Em 💖</option>
+                    </select>
+                    <input
+                        type="text"
+                        id="wish-input"
+                        class="field-input wish-text-input"
+                        placeholder="Viết lời chúc hoặc điều ước..."
+                        required
+                    >
+                    <button type="submit" id="wish-submit-btn" class="solid-pill-btn">Gửi lời chúc ❤️ </button>
+                </div>
+            </form>
+
+            <div id="wishes-list" class="wishes-grid"></div>
+        </section>
+
+        <footer class="vault-footer">
+            Không gian riêng tư dành riêng cho hai chúng ta ❤️
+        </footer>
+    </main>
+
+    <!-- ======================================================================
+         JAVASCRIPT MÔ-ĐUN HÓA RÕ RÀNG
+         ====================================================================== -->
+    <script>
+        /**
+         * 1. CẤU HÌNH TỰ ĐỘNG BACKEND & THÔNG TIN MẶC ĐỊNH
+         * - Ưu tiên: ?api=... trên URL -> window.__VAULT_API_URL__ -> mặc định trycloudflare.com
+         * - Không hiển thị bất kỳ nút hoặc ô nhập URL nào trên giao diện người dùng.
+         */
+        const DEFAULT_API_BASE_URL = "https://tasks-promoting-html-publish.trycloudflare.com";
+
+        function resolveApiBaseUrl() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const queryApi = params.get("api");
+                if (queryApi && queryApi.trim()) {
+                    return queryApi.trim().replace(/\/+$/, "");
+                }
+            } catch (_) {
+                // Bỏ qua nếu URLSearchParams không khả dụng
+            }
+
+            if (typeof window.__VAULT_API_URL__ === "string" && window.__VAULT_API_URL__.trim()) {
+                return window.__VAULT_API_URL__.trim().replace(/\/+$/, "");
+            }
+
+            return DEFAULT_API_BASE_URL.replace(/\/+$/, "");
+        }
+
+        const API_BASE_URL = resolveApiBaseUrl();
+
+        const DEFAULT_VAULT_DATA = {
+            coupleTitle: "Anh & Em",
+            startDate: "2024-02-14T00:00:00",
+            letter: {
+                greeting: "Gửi người thương,",
+                paragraphs: [
+                    "Cảm ơn vì đã xuất hiện và cùng nhau mở khóa cánh cửa nhỏ bé này. Mỗi ngày trôi qua bên nhau đều trở thành một kỷ niệm đáng trân trọng.",
+                    "Chúc chúng ta luôn giữ được sự dịu dàng, thấu hiểu và yêu thương nhau thật nhiều qua mọi mùa đi qua."
+                ],
+                signature: "— Mãi bên nhau ❤️"
+            },
+            timeline: [
+                {
+                    label: "Ngày Đầu Tiên",
+                    icon: "✨",
+                    title: "Khoảnh khắc bắt đầu",
+                    description: "Khi hai ánh mắt gặp nhau và mở ra một câu chuyện mới."
+                },
+                {
+                    label: "Kỷ Niệm Ngọt Ngào",
+                    icon: "❤️",
+                    title: "Chính thức đồng hành",
+                    description: "Cùng nhau chia sẻ niềm vui, những buổi dạo phố và lời hứa gắn bó."
+                }
+            ],
+            wishes: [
+                {
+                    id: "wish-1",
+                    author: "Anh",
+                    text: "Chúc chúng ta có thật nhiều chuyến đi và những buổi sáng bình yên bên nhau.",
+                    createdAt: "2024-02-14T08:00:00.000Z"
+                },
+                {
+                    id: "wish-2",
+                    author: "Em",
+                    text: "Mong tụi mình luôn nắm tay nhau thật chặt dù có bận rộn đến đâu.",
+                    createdAt: "2024-02-15T08:00:00.000Z"
+                }
+            ]
+        };
+
+        /**
+         * 2. TRẠNG THÁI ỨNG DỤNG (STATE)
+         */
+        const appState = {
+            passcode: "",
+            role: "",
+            data: cloneData(DEFAULT_VAULT_DATA),
+            timerId: null
+        };
+
+        function cloneData(obj) {
+            return JSON.parse(JSON.stringify(obj));
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement("div");
+            div.textContent = String(text ?? "");
+            return div.innerHTML;
+        }
+
+        function normalizeVaultPayload(raw) {
+            const source = raw && typeof raw === "object" ? raw : {};
+
+            // Hỗ trợ cả cấu trúc { letter, wishes, timeline } lẫn { loveLetter, coupleTitle, startDate }
+            const rawLetter = source.letter || source.loveLetter || {};
+            let paragraphs = [];
+            if (Array.isArray(rawLetter.paragraphs)) {
+                paragraphs = rawLetter.paragraphs.map((p) => String(p)).filter(Boolean);
+            } else if (typeof rawLetter.body === "string") {
+                paragraphs = rawLetter.body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+            } else if (typeof rawLetter === "string") {
+                paragraphs = rawLetter.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+            }
+
+            if (!paragraphs.length) {
+                paragraphs = [...DEFAULT_VAULT_DATA.letter.paragraphs];
+            }
+
+            return {
+                coupleTitle: typeof source.coupleTitle === "string" && source.coupleTitle.trim()
+                    ? source.coupleTitle.trim()
+                    : DEFAULT_VAULT_DATA.coupleTitle,
+                startDate: typeof source.startDate === "string" && source.startDate.trim()
+                    ? source.startDate.trim()
+                    : DEFAULT_VAULT_DATA.startDate,
+                letter: {
+                    greeting: typeof rawLetter.greeting === "string" && rawLetter.greeting.trim()
+                        ? rawLetter.greeting.trim()
+                        : DEFAULT_VAULT_DATA.letter.greeting,
+                    paragraphs,
+                    signature: typeof rawLetter.signature === "string" && rawLetter.signature.trim()
+                        ? rawLetter.signature.trim()
+                        : DEFAULT_VAULT_DATA.letter.signature
+                },
+                timeline: Array.isArray(source.timeline) && source.timeline.length
+                    ? source.timeline.map((item) => ({
+                        label: String(item.label || "Kỷ niệm"),
+                        icon: String(item.icon || "❤️"),
+                        title: String(item.title || ""),
+                        description: String(item.description || "")
+                    }))
+                    : cloneData(DEFAULT_VAULT_DATA.timeline),
+                wishes: Array.isArray(source.wishes)
+                    ? source.wishes.map((item, idx) => ({
+                        id: item.id ?? `wish-${idx}-${Date.now()}`,
+                        author: String(item.author || "Người thương"),
+                        text: String(item.text || ""),
+                        createdAt: item.createdAt || item.date || ""
+                    }))
+                    : cloneData(DEFAULT_VAULT_DATA.wishes)
+            };
+        }
+
+        /**
+         * 3. TẦNG GIAO TIẾP API BACKEND
+         */
+        const vaultApi = {
+            async verifyPasscode(passcode) {
+                const res = await fetch(`${API_BASE_URL}/api/verify-passcode`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ passcode })
+                });
+                const payload = await res.json().catch(() => ({}));
+                if (!res.ok || payload.ok === false) {
+                    throw new Error(payload.message || "Mật mã không chính xác.");
+                }
+                return payload;
+            },
+
+            async getContent(passcode) {
+                const res = await fetch(`${API_BASE_URL}/api/content`, {
+                    method: "GET",
+                    headers: {
+                        "x-passcode": passcode
+                    }
+                });
+                const payload = await res.json().catch(() => ({}));
+                if (!res.ok || payload.ok === false) {
+                    throw new Error(payload.message || "Không thể tải dữ liệu từ máy chủ.");
+                }
+                return payload.content || payload.data || payload;
+            },
+
+            async updateContent(passcode, partialContent) {
+                const res = await fetch(`${API_BASE_URL}/api/content`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-passcode": passcode
+                    },
+                    body: JSON.stringify({
+                        passcode,
+                        content: partialContent
+                    })
+                });
+                const payload = await res.json().catch(() => ({}));
+                if (!res.ok || payload.ok === false) {
+                    throw new Error(payload.message || "Không thể cập nhật nội dung.");
+                }
+                return payload.content || payload.data || partialContent;
+            },
+
+            async addWish(passcode, wishItem) {
+                const res = await fetch(`${API_BASE_URL}/api/wishes`, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "x-passcode": passcode
+                    },
+                    body: JSON.stringify({
+                        passcode,
+                        wish: wishItem
+                    })
+                });
+                const payload = await res.json().catch(() => ({}));
+                if (!res.ok || payload.ok === false) {
+                    throw new Error(payload.message || "Không thể gửi lời chúc.");
+                }
+                return payload;
+            }
+        };
+
+        /**
+         * 4. HIỂN THỊ GIAO DIỆN & ĐỒNG HỒ THỜI GIAN THỰC
+         */
+        const dom = {
+            lockScreen: document.getElementById("lock-screen"),
+            lockCard: document.getElementById("lock-card"),
+            unlockForm: document.getElementById("unlock-form"),
+            passcodeInput: document.getElementById("passcode-input"),
+            passcodeStatus: document.getElementById("passcode-status"),
+            togglePasscodeVisibility: document.getElementById("toggle-passcode-visibility"),
+            lockFeedback: document.getElementById("lock-feedback"),
+            unlockSubmitBtn: document.getElementById("unlock-submit-btn"),
+            vaultApp: document.getElementById("vault-app"),
+            lockVaultBtn: document.getElementById("lock-vault-btn"),
+            coupleHeaderTitle: document.getElementById("couple-header-title"),
+            welcomeMessage: document.getElementById("welcome-message"),
+            startDateCaption: document.getElementById("start-date-caption"),
+            daysVal: document.getElementById("days-val"),
+            hoursVal: document.getElementById("hours-val"),
+            minutesVal: document.getElementById("minutes-val"),
+            secondsVal: document.getElementById("seconds-val"),
+            vaultStatusBanner: document.getElementById("vault-status-banner"),
+            tabButtons: Array.from(document.querySelectorAll(".tab-btn")),
+            tabPanels: {
+                letter: document.getElementById("tab-panel-letter"),
+                timeline: document.getElementById("tab-panel-timeline"),
+                wishes: document.getElementById("tab-panel-wishes")
+            },
+            letterPaper: document.getElementById("letter-paper"),
+            letterEditor: document.getElementById("letter-editor"),
+            toggleLetterEditorBtn: document.getElementById("toggle-letter-editor-btn"),
+            reloadLetterBtn: document.getElementById("reload-letter-btn"),
+            letterForm: document.getElementById("letter-form"),
+            letterGreetingInput: document.getElementById("letter-greeting-input"),
+            letterBodyInput: document.getElementById("letter-body-input"),
+            letterSignatureInput: document.getElementById("letter-signature-input"),
+            saveLetterBtn: document.getElementById("save-letter-btn"),
+            cancelLetterBtn: document.getElementById("cancel-letter-btn"),
+            timelineList: document.getElementById("timeline-list"),
+            timelineEditor: document.getElementById("timeline-editor"),
+            toggleTimelineFormBtn: document.getElementById("toggle-timeline-form-btn"),
+            reloadTimelineBtn: document.getElementById("reload-timeline-btn"),
+            timelineForm: document.getElementById("timeline-form"),
+            timelineLabelInput: document.getElementById("timeline-label-input"),
+            timelineIconInput: document.getElementById("timeline-icon-input"),
+            timelineTitleInput: document.getElementById("timeline-title-input"),
+            timelineDescInput: document.getElementById("timeline-desc-input"),
+            saveTimelineBtn: document.getElementById("save-timeline-btn"),
+            cancelTimelineBtn: document.getElementById("cancel-timeline-btn"),
+            wishForm: document.getElementById("wish-form"),
+            wishAuthor: document.getElementById("wish-author"),
+            wishInput: document.getElementById("wish-input"),
+            wishSubmitBtn: document.getElementById("wish-submit-btn"),
+            reloadWishesBtn: document.getElementById("reload-wishes-btn"),
+            wishesList: document.getElementById("wishes-list"),
+            heartsLayer: document.getElementById("hearts-layer")
+        };
+
+        function setLockError(message) {
+            dom.lockFeedback.textContent = message;
+            dom.lockFeedback.classList.remove("is-hidden");
+            dom.lockCard.classList.remove("shake");
+            void dom.lockCard.offsetWidth;
+            dom.lockCard.classList.add("shake");
+        }
+
+        function clearLockError() {
+            dom.lockFeedback.textContent = "";
+            dom.lockFeedback.classList.add("is-hidden");
+        }
+
+        function showVaultStatus(message, variant = "info") {
+            dom.vaultStatusBanner.textContent = message;
+            dom.vaultStatusBanner.className = `alert-box alert-${variant}`;
+        }
+
+        function applyRoleWelcome(role) {
+            if (role === "his") {
+                dom.welcomeMessage.textContent = "✨ Chào mừng Anh quay trở lại ❤️";
+                dom.wishAuthor.value = "Anh";
+            } else if (role === "her") {
+                dom.welcomeMessage.textContent = "✨ Chào mừng Em quay trở lại ❤️";
+                dom.wishAuthor.value = "Em";
+            } else {
+                dom.welcomeMessage.textContent = "✨ Chào mừng hai bạn quay trở lại ❤️";
+            }
+        }
+
+        function startLoveTimer(startDateIso) {
+            if (appState.timerId) {
+                clearInterval(appState.timerId);
+            }
+
+            const parsedStart = new Date(startDateIso);
+            const validStart = Number.isNaN(parsedStart.getTime()) ? new Date("2024-02-14T00:00:00") : parsedStart;
+
+            dom.startDateCaption.textContent = `Bắt đầu từ ngày ${validStart.toLocaleDateString("vi-VN")} — Hành trình yêu thương vẫn đang tiếp diễn`;
+
+            const tick = () => {
+                const diffMs = Math.max(0, Date.now() - validStart.getTime());
+                const days = Math.floor(diffMs / 86400000);
+                const hours = Math.floor((diffMs / 3600000) % 24);
+                const minutes = Math.floor((diffMs / 60000) % 60);
+                const seconds = Math.floor((diffMs / 1000) % 60);
+
+                dom.daysVal.textContent = String(days);
+                dom.hoursVal.textContent = String(hours).padStart(2, "0");
+                dom.minutesVal.textContent = String(minutes).padStart(2, "0");
+                dom.secondsVal.textContent = String(seconds).padStart(2, "0");
+            };
+
+            tick();
+            appState.timerId = setInterval(tick, 1000);
+        }
+
+        function renderLetter() {
+            const { greeting, paragraphs, signature } = appState.data.letter;
+            const bodyHtml = paragraphs
+                .map((para) => `<p>${escapeHtml(para)}</p>`)
+                .join("");
+
+            dom.letterPaper.innerHTML = `
+                <p>${escapeHtml(greeting)}</p>
+                ${bodyHtml}
+                <p class="letter-signature">${escapeHtml(signature)}</p>
+            `;
+        }
+
+        function renderTimeline() {
+            const items = appState.data.timeline;
+            if (!items.length) {
+                dom.timelineList.innerHTML = `<div class="empty-state">Chưa có mốc kỷ niệm nào. Hãy thêm mốc đầu tiên nhé!</div>`;
+                return;
+            }
+
+            dom.timelineList.innerHTML = items.map((entry) => `
+                <div class="timeline-item">
+                    <div class="timeline-dot" aria-hidden="true">${escapeHtml(entry.icon || "❤️")}</div>
+                    <div class="timeline-card">
+                        <div class="timeline-tag">${escapeHtml(entry.label)}</div>
+                        <h4 class="timeline-heading">${escapeHtml(entry.title)}</h4>
+                        <p class="timeline-text">${escapeHtml(entry.description)}</p>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function formatWishDate(rawDate) {
+            if (!rawDate) return "";
+            const parsed = new Date(rawDate);
+            if (Number.isNaN(parsed.getTime())) return String(rawDate);
+            return parsed.toLocaleDateString("vi-VN", {
+                day: "2-digit",
+                month: "2-digit",
+                year: "numeric"
+            });
+        }
+
+        function renderWishes() {
+            const wishes = appState.data.wishes;
+            if (!wishes.length) {
+                dom.wishesList.innerHTML = `<div class="empty-state">Chưa có lời chúc nào. Hãy gửi lời nhắn đầu tiên cho người ấy nhé!</div>`;
+                return;
+            }
+
+            dom.wishesList.innerHTML = wishes.map((wish) => {
+                const dateLabel = formatWishDate(wish.createdAt);
+                return `
+                    <article class="wish-card">
+                        <p class="wish-quote">“${escapeHtml(wish.text)}”</p>
+                        <div class="wish-meta">
+                            <span class="wish-author">${escapeHtml(wish.author)}</span>
+                            <span>${escapeHtml(dateLabel)}</span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function renderAllVaultData() {
+            dom.coupleHeaderTitle.textContent = appState.data.coupleTitle || "Anh & Em";
+            startLoveTimer(appState.data.startDate);
+            renderLetter();
+            renderTimeline();
+            renderWishes();
+        }
+
+        /**
+         * 5. CHUYỂN ĐỔI CÁC TAB (THƯ TÌNH / DÒNG THỜI GIAN / LỜI CHÚC)
+         */
+        function switchTab(tabName) {
+            if (!dom.tabPanels[tabName]) return;
+
+            dom.tabButtons.forEach((btn) => {
+                const isSelected = btn.dataset.tab === tabName;
+                btn.classList.toggle("is-active", isSelected);
+                btn.setAttribute("aria-selected", String(isSelected));
+            });
+
+            Object.entries(dom.tabPanels).forEach(([key, panel]) => {
+                panel.classList.toggle("is-active", key === tabName);
+            });
+        }
+
+        /**
+         * 6. ĐỒNG BỘ DỮ LIỆU TỪ BACKEND
+         */
+        async function loadVaultContentFromServer(notifyUser = false) {
+            if (!appState.passcode) return;
+            try {
+                if (notifyUser) {
+                    showVaultStatus("Đang tải dữ liệu mới nhất...", "info");
+                }
+                const serverContent = await vaultApi.getContent(appState.passcode);
+                appState.data = normalizeVaultPayload(serverContent);
+                renderAllVaultData();
+                if (notifyUser) {
+                    showVaultStatus("Đã đồng bộ dữ liệu thành công.", "success");
+                }
+            } catch (err) {
+                renderAllVaultData();
+                showVaultStatus(`Chưa thể tải dữ liệu từ máy chủ: ${err.message}`, "error");
+            }
+        }
+
+        /**
+         * 7. XỬ LÝ SỰ KIỆN MỞ KHÓA, KHÓA LẠI & CẬP NHẬT NỘI DUNG
+         */
+        dom.passcodeInput.addEventListener("input", () => {
+            clearLockError();
+            if (dom.passcodeInput.value.trim()) {
+                dom.passcodeStatus.textContent = "Sẵn sàng kiểm tra";
+            } else {
+                dom.passcodeStatus.textContent = "Chờ nhập mã";
+            }
+        });
+
+        dom.togglePasscodeVisibility.addEventListener("click", () => {
+            const isHidden = dom.passcodeInput.type === "password";
+            dom.passcodeInput.type = isHidden ? "text" : "password";
+        });
+
+        dom.unlockForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const code = dom.passcodeInput.value.trim();
+            if (!code) {
+                setLockError("Vui lòng nhập mật mã.");
+                return;
+            }
+
+            const originalLabel = dom.unlockSubmitBtn.textContent;
+            dom.unlockSubmitBtn.disabled = true;
+            dom.unlockSubmitBtn.textContent = "Đang xác thực...";
+            dom.passcodeStatus.textContent = "Đang kiểm tra...";
+            clearLockError();
+
+            try {
+                const verifyResult = await vaultApi.verifyPasscode(code);
+                appState.passcode = code;
+                appState.role = verifyResult.role || "";
+
+                applyRoleWelcome(appState.role);
+                dom.passcodeStatus.textContent = "Đã mở khóa ✓";
+
+                // Burst trái tim chúc mừng
+                for (let i = 0; i < 18; i += 1) {
+                    setTimeout(spawnHeart, i * 65);
+                }
+
+                dom.lockScreen.classList.add("is-hidden");
+                dom.vaultApp.style.display = "block";
+                requestAnimationFrame(() => {
+                    dom.vaultApp.classList.add("is-visible");
+                });
+
+                await loadVaultContentFromServer(false);
+            } catch (err) {
+                appState.passcode = "";
+                appState.role = "";
+                dom.passcodeStatus.textContent = "Chờ nhập mã";
+                setLockError(err.message || "Không thể kết nối tới máy chủ.");
+            } finally {
+                dom.unlockSubmitBtn.disabled = false;
+                dom.unlockSubmitBtn.textContent = originalLabel;
+            }
+        });
+
+        dom.lockVaultBtn.addEventListener("click", () => {
+            appState.passcode = "";
+            appState.role = "";
+            if (appState.timerId) {
+                clearInterval(appState.timerId);
+                appState.timerId = null;
+            }
+            dom.passcodeInput.value = "";
+            dom.passcodeStatus.textContent = "Chờ nhập mã";
+            clearLockError();
+            dom.vaultApp.classList.remove("is-visible");
+            setTimeout(() => {
+                dom.vaultApp.style.display = "none";
+                dom.lockScreen.classList.remove("is-hidden");
+            }, 300);
+        });
+
+        // Chuyển tab
+        dom.tabButtons.forEach((btn) => {
+            btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        });
+
+        // Sửa & lưu thư tình qua POST /api/content
+        dom.toggleLetterEditorBtn.addEventListener("click", () => {
+            const isOpening = dom.letterEditor.classList.contains("is-hidden");
+            if (isOpening) {
+                dom.letterGreetingInput.value = appState.data.letter.greeting;
+                dom.letterBodyInput.value = appState.data.letter.paragraphs.join("\n\n");
+                dom.letterSignatureInput.value = appState.data.letter.signature;
+                dom.letterEditor.classList.remove("is-hidden");
+            } else {
+                dom.letterEditor.classList.add("is-hidden");
+            }
+        });
+
+        dom.cancelLetterBtn.addEventListener("click", () => {
+            dom.letterEditor.classList.add("is-hidden");
+        });
+
+        dom.letterForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const greeting = dom.letterGreetingInput.value.trim();
+            const paragraphs = dom.letterBodyInput.value
+                .split(/\n\s*\n/)
+                .map((p) => p.trim())
+                .filter(Boolean);
+            const signature = dom.letterSignatureInput.value.trim();
+
+            if (!greeting || !paragraphs.length || !signature) {
+                showVaultStatus("Vui lòng điền đầy đủ lời mở đầu, nội dung và chữ ký.", "error");
+                return;
+            }
+
+            const nextLetter = { greeting, paragraphs, signature };
+            dom.saveLetterBtn.disabled = true;
+            dom.saveLetterBtn.textContent = "Đang lưu...";
+
+            try {
+                const updated = await vaultApi.updateContent(appState.passcode, { letter: nextLetter });
+                appState.data = normalizeVaultPayload({ ...appState.data, ...updated, letter: updated.letter || nextLetter });
+                renderLetter();
+                dom.letterEditor.classList.add("is-hidden");
+                showVaultStatus("Đã lưu bức thư tình thành công.", "success");
+            } catch (err) {
+                showVaultStatus(`Lỗi lưu bức thư: ${err.message}`, "error");
+            } finally {
+                dom.saveLetterBtn.disabled = false;
+                dom.saveLetterBtn.textContent = "💾 Lưu bức thư";
+            }
+        });
+
+        dom.reloadLetterBtn.addEventListener("click", () => loadVaultContentFromServer(true));
+
+        // Thêm mốc & lưu dòng thời gian qua POST /api/content
+        dom.toggleTimelineFormBtn.addEventListener("click", () => {
+            dom.timelineEditor.classList.toggle("is-hidden");
+        });
+
+        dom.cancelTimelineBtn.addEventListener("click", () => {
+            dom.timelineForm.reset();
+            dom.timelineIconInput.value = "🌸";
+            dom.timelineEditor.classList.add("is-hidden");
+        });
+
+        dom.timelineForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const newEntry = {
+                label: dom.timelineLabelInput.value.trim(),
+                icon: dom.timelineIconInput.value.trim() || "🌸",
+                title: dom.timelineTitleInput.value.trim(),
+                description: dom.timelineDescInput.value.trim()
+            };
+
+            if (!newEntry.label || !newEntry.title || !newEntry.description) {
+                showVaultStatus("Vui lòng nhập đầy đủ thông tin mốc kỷ niệm.", "error");
+                return;
+            }
+
+            const nextTimeline = [...appState.data.timeline, newEntry];
+            dom.saveTimelineBtn.disabled = true;
+            dom.saveTimelineBtn.textContent = "Đang lưu...";
+
+            try {
+                const updated = await vaultApi.updateContent(appState.passcode, { timeline: nextTimeline });
+                appState.data = normalizeVaultPayload({ ...appState.data, ...updated, timeline: updated.timeline || nextTimeline });
+                renderTimeline();
+                dom.timelineForm.reset();
+                dom.timelineIconInput.value = "🌸";
+                dom.timelineEditor.classList.add("is-hidden");
+                showVaultStatus("Đã thêm mốc kỷ niệm và cập nhật dòng thời gian.", "success");
+            } catch (err) {
+                showVaultStatus(`Lỗi cập nhật dòng thời gian: ${err.message}`, "error");
+            } finally {
+                dom.saveTimelineBtn.disabled = false;
+                dom.saveTimelineBtn.textContent = "💾 Lưu dòng thời gian";
+            }
+        });
+
+        dom.reloadTimelineBtn.addEventListener("click", () => loadVaultContentFromServer(true));
+
+        // Gửi lời chúc mới qua POST /api/wishes
+        dom.wishForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const text = dom.wishInput.value.trim();
+            const author = dom.wishAuthor.value;
+            if (!text) return;
+
+            dom.wishSubmitBtn.disabled = true;
+            dom.wishSubmitBtn.textContent = "Đang gửi...";
+
+            try {
+                const result = await vaultApi.addWish(appState.passcode, {
+                    author,
+                    text,
+                    createdAt: new Date().toISOString()
+                });
+
+                if (Array.isArray(result.wishes)) {
+                    appState.data.wishes = result.wishes;
+                } else if (result.wish) {
+                    appState.data.wishes = [result.wish, ...appState.data.wishes];
+                } else {
+                    appState.data.wishes = [
+                        {
+                            id: String(Date.now()),
+                            author,
+                            text,
+                            createdAt: new Date().toISOString()
+                        },
+                        ...appState.data.wishes
+                    ];
+                }
+
+                dom.wishInput.value = "";
+                renderWishes();
+                showVaultStatus("Đã gửi lời chúc yêu thương thành công ❤️", "success");
+            } catch (err) {
+                showVaultStatus(`Lỗi gửi lời chúc: ${err.message}`, "error");
+            } finally {
+                dom.wishSubmitBtn.disabled = false;
+                dom.wishSubmitBtn.textContent = "Gửi lời chúc ❤️ ";
+            }
+        });
+
+        dom.reloadWishesBtn.addEventListener("click", () => loadVaultContentFromServer(true));
+
+        /**
+         * 8. HIỆU ỨNG TRÁI TIM BAY NỀN
+         */
+        function spawnHeart() {
+            const symbols = ["❤️", "💖", "💕", "🌸", "✨"];
+            const heart = document.createElement("span");
+            heart.className = "floating-heart";
+            heart.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.fontSize = `${Math.floor(Math.random() * 14) + 14}px`;
+            const duration = Math.random() * 5 + 6;
+            heart.style.animationDuration = `${duration}s`;
+
+            dom.heartsLayer.appendChild(heart);
+            setTimeout(() => heart.remove(), duration * 1000);
+        }
+
+        window.addEventListener("DOMContentLoaded", () => {
+            renderAllVaultData();
+            setInterval(spawnHeart, 950);
+        });
+    </script>
+</body>
+</html>
