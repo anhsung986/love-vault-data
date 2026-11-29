@@ -1,1 +1,1195 @@
-k
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Không Gian Yêu Thương — Love Vault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff5f7;
+      --bg-bottom: #ffe4ec;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-soft: #fff8fa;
+      --text-main: #3b1d28;
+      --text-muted: #7c5362;
+      --accent: #e11d48;
+      --accent-dark: #be123c;
+      --accent-soft: #ffe4e6;
+      --his-bg: #eff6ff;
+      --his-border: #bfdbfe;
+      --his-tag: #1d4ed8;
+      --her-bg: #fdf2f8;
+      --her-border: #fbcfe8;
+      --her-tag: #be185d;
+      --border: #f8d2e2;
+      --shadow: 0 18px 40px -16px rgba(190, 24, 93, 0.16), 0 6px 16px -8px rgba(59, 29, 40, 0.06);
+      --radius-lg: 22px;
+      --radius-md: 15px;
+      --radius-sm: 11px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100dvh;
+      font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 12% 10%, rgba(251, 113, 133, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 85%, rgba(244, 114, 182, 0.18), transparent 42%),
+        linear-gradient(165deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 248, 250, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.45);
+    }
+
+    .brand-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .role-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+      border: 1px solid #fecdd3;
+    }
+
+    .lock-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #f3c2d6;
+      background: #fff;
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .lock-btn:hover {
+      background: #fff1f5;
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 22px 18px 0;
+    }
+
+    .hero-counter {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .hero-eyebrow {
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .days-big {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .days-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.78);
+      color: var(--text-muted);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tab-btn:hover {
+      background: #fff;
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 10px 22px -8px rgba(225, 29, 72, 0.5);
+    }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 24px 22px;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeTab 0.25s ease;
+    }
+
+    @keyframes fadeTab {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .section-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 23px;
+      margin-bottom: 6px;
+    }
+
+    .section-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .composer {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 20px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field:last-child {
+      margin-bottom: 0;
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="date"],
+    textarea {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #f3c4d8;
+      background: #fff;
+      padding: 11px 13px;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.11);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+      line-height: 1.55;
+    }
+
+    .btn-primary {
+      padding: 10px 18px;
+      border: none;
+      border-radius: var(--radius-sm);
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #fff;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.45);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #f0c2d5;
+      background: #fff;
+      color: var(--text-main);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #fff1f5;
+    }
+
+    .btn-danger {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid #fecdd3;
+      background: #fff1f2;
+      color: #be123c;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .wish-card {
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .wish-card.role-his {
+      background: var(--his-bg);
+      border-color: var(--his-border);
+    }
+
+    .wish-card.role-her {
+      background: var(--her-bg);
+      border-color: var(--her-border);
+    }
+
+    .wish-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .author-badge {
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+    }
+
+    .role-his .author-badge {
+      color: var(--his-tag);
+    }
+
+    .role-her .author-badge {
+      color: var(--her-tag);
+    }
+
+    .wish-time {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .wish-text {
+      font-size: 14.5px;
+      line-height: 1.58;
+      white-space: pre-wrap;
+      margin-bottom: 10px;
+    }
+
+    .wish-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .heart-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(225, 29, 72, 0.25);
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--accent);
+      font-family: 'Be Vietnam Pro', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .letters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .letter-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .letter-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px -12px rgba(225, 29, 72, 0.22);
+    }
+
+    .letter-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .letter-preview {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .letter-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .timeline-list {
+      position: relative;
+      padding-left: 24px;
+      border-left: 2px solid #f9a8d4;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .milestone-item {
+      position: relative;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .milestone-item::before {
+      content: "♥";
+      position: absolute;
+      left: -34px;
+      top: 15px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .milestone-date {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .milestone-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .milestone-note {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .milestone-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #3b1d28;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+      max-width: 90vw;
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(59, 29, 40, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 540px;
+      background: #fff;
+      border-radius: var(--radius-lg);
+      padding: 24px 22px;
+      box-shadow: 0 24px 50px rgba(59, 29, 40, 0.28);
+      max-height: 86dvh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+
+    .modal-body-text {
+      font-size: 15px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+      margin-bottom: 18px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .days-big {
+        font-size: 35px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">♥</div>
+        <div class="brand-title" id="coupleTitleDisplay">Không Gian Bí Mật Của Hai Đứa</div>
+      </div>
+      <div class="topbar-actions">
+        <span class="role-pill" id="roleBadge">Đang kiểm tra...</span>
+        <button type="button" class="lock-btn" id="lockVaultBtn">Khóa lại</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="hero-counter">
+      <div class="hero-eyebrow">Hành Trình Bên Nhau</div>
+      <div class="days-big" id="daysCounter">0 ngày</div>
+      <div class="days-sub" id="startDateCaption">Bắt đầu từ ngày —</div>
+    </section>
+
+    <nav class="tabs" role="tablist" aria-label="Các mục trong không gian chung">
+      <button type="button" class="tab-btn active" data-tab="wishes" role="tab">💌 Lời Chúc</button>
+      <button type="button" class="tab-btn" data-tab="letters" role="tab">📜 Thư Tình</button>
+      <button type="button" class="tab-btn" data-tab="timeline" role="tab">✨ Kỷ Niệm</button>
+      <button type="button" class="tab-btn" data-tab="settings" role="tab">⚙️ Tùy Chỉnh</button>
+    </nav>
+
+    <section class="panel active" id="panel-wishes" role="tabpanel">
+      <h2 class="section-heading">Lời Chúc & Nhắn Gửi</h2>
+      <p class="section-desc">Gửi vài dòng yêu thương hoặc thả tim cho nhau bất cứ lúc nào.</p>
+
+      <form class="composer" id="wishForm">
+        <div class="field">
+          <label class="field-label" for="wishInput">Nội dung lời nhắn</label>
+          <textarea id="wishInput" placeholder="Hôm nay của em/anh thế nào? Viết vài lời ngọt ngào nhé..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Gửi Lời Nhắn 💌</button>
+      </form>
+
+      <div class="wish-list" id="wishList"></div>
+    </section>
+
+    <section class="panel" id="panel-letters" role="tabpanel">
+      <h2 class="section-heading">Thư Tình Bí Mật</h2>
+      <p class="section-desc">Những lá thư dài dành riêng cho những dịp đặc biệt hoặc khi muốn tâm sự sâu hơn.</p>
+
+      <form class="composer" id="letterForm">
+        <div class="field">
+          <label class="field-label" for="letterTitleInput">Tiêu đề bức thư</label>
+          <input type="text" id="letterTitleInput" placeholder="Ví dụ: Gửi người thương của anh..." required />
+        </div>
+        <div class="field">
+          <label class="field-label" for="letterBodyInput">Nội dung bức thư</label>
+          <textarea id="letterBodyInput" placeholder="Viết tâm sự của bạn tại đây..." required></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Lưu Bức Thư 📜</button>
+      </form>
+
+      <div class="letters-grid" id="lettersGrid"></div>
+    </section>
+
+    <section class="panel" id="panel-timeline" role="tabpanel">
+      <h2 class="section-heading">Dòng Thời Gian Kỷ Niệm</h2>
+      <p class="section-desc">Lưu giữ những cột mốc đáng nhớ trên hành trình của hai người.</p>
+
+      <form class="composer" id="milestoneForm">
+        <div class="settings-grid">
+          <div class="field">
+            <label class="field-label" for="milestoneDateInput">Ngày kỷ niệm</label>
+            <input type="date" id="milestoneDateInput" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="milestoneTitleInput">Tên cột mốc</label>
+            <input type="text" id="milestoneTitleInput" placeholder="Ví dụ: Lần đầu đi dạo biển" required />
+          </div>
+        </div>
+        <div class="field">
+          <label class="field-label" for="milestoneNoteInput">Câu chuyện nhỏ</label>
+          <textarea id="milestoneNoteInput" placeholder="Ghi lại cảm xúc của khoảnh khắc này..."></textarea>
+        </div>
+        <button type="submit" class="btn-primary">Thêm Kỷ Niệm ✨</button>
+      </form>
+
+      <div class="timeline-list" id="timelineList"></div>
+    </section>
+
+    <section class="panel" id="panel-settings" role="tabpanel">
+      <h2 class="section-heading">Tùy Chỉnh Không Gian</h2>
+      <p class="section-desc">Cập nhật tiêu đề, ngày bắt đầu yêu và mật mã truy cập của hai người.</p>
+
+      <form class="composer" id="settingsForm">
+        <div class="settings-grid">
+          <div class="field">
+            <label class="field-label" for="coupleTitleInput">Tiêu đề không gian</label>
+            <input type="text" id="coupleTitleInput" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="startDateInput">Ngày bắt đầu yêu</label>
+            <input type="date" id="startDateInput" required />
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <div class="field">
+            <label class="field-label" for="hisPasscodeInput">Mật mã của Anh</label>
+            <input type="text" id="hisPasscodeInput" required />
+          </div>
+          <div class="field">
+            <label class="field-label" for="herPasscodeInput">Mật mã của Em</label>
+            <input type="text" id="herPasscodeInput" required />
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary">Lưu Thay Đổi 💾</button>
+      </form>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="letterModal" aria-hidden="true">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalLetterTitle">
+      <div class="modal-head">
+        <h3 class="modal-title" id="modalLetterTitle"></h3>
+        <button type="button" class="btn-secondary" id="closeModalBtn">Đóng</button>
+      </div>
+      <div class="wish-time" id="modalLetterMeta" style="margin-bottom: 12px;"></div>
+      <div class="modal-body-text" id="modalLetterBody"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button type="button" class="btn-danger" id="deleteModalLetterBtn">Xóa thư</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-analytics.js";
+    import {
+      getDatabase,
+      ref,
+      onValue,
+      push,
+      set,
+      update,
+      remove
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBHDg9tbRZhe-08ft8Oy1dyVinmUKza8go",
+      authDomain: "video-c140c.firebaseapp.com",
+      databaseURL: "https://video-c140c-default-rtdb.asia-southeast1.firebasedatabase.app",
+      projectId: "video-c140c",
+      storageBucket: "video-c140c.firebasestorage.app",
+      messagingSenderId: "243475210991",
+      appId: "1:243475210991:web:62b674fa5f1a7b3b69311a",
+      measurementId: "G-TKWF15NL2X"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    try {
+      getAnalytics(app);
+    } catch (_) {}
+
+    const db = getDatabase(app);
+    const LOCK_PAGE_URL = "./love_vault.html";
+    const SESSION_KEY = "love_vault_auth_session_v1";
+
+    let currentRole = null;
+    let currentConfig = null;
+    let wishesData = [];
+    let lettersData = [];
+    let timelineData = [];
+    let activeLetterId = null;
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toastEl.classList.remove("show");
+      }, 2400);
+    }
+
+    function redirectToLock() {
+      try {
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch (_) {}
+      window.location.replace(LOCK_PAGE_URL);
+    }
+
+    function readSession() {
+      try {
+        const raw = sessionStorage.getItem(SESSION_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (parsed && (parsed.role === "his" || parsed.role === "her")) {
+          return parsed.role;
+        }
+      } catch (_) {}
+      return null;
+    }
+
+    function getRoleLabel(role) {
+      return role === "her" ? "Em 🌷" : "Anh 💙";
+    }
+
+    function formatDateTime(ts) {
+      if (!ts) return "";
+      try {
+        return new Date(ts).toLocaleString("vi-VN", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      } catch (_) {
+        return "";
+      }
+    }
+
+    function updateDaysCounter(startDateStr) {
+      const daysEl = document.getElementById("daysCounter");
+      const captionEl = document.getElementById("startDateCaption");
+      if (!startDateStr) {
+        daysEl.textContent = "0 ngày";
+        captionEl.textContent = "Chưa thiết lập ngày bắt đầu";
+        return;
+      }
+      const parsed = new Date(`${startDateStr}T00:00:00`);
+      if (Number.isNaN(parsed.getTime())) {
+        daysEl.textContent = "0 ngày";
+        captionEl.textContent = `Ngày bắt đầu: ${startDateStr}`;
+        return;
+      }
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startMidnight = new Date(parsed.getFullYear(), parsed.getMonth(), parsed.getDate());
+      const diffDays = Math.max(0, Math.floor((todayMidnight - startMidnight) / 86400000));
+      daysEl.textContent = `${diffDays.toLocaleString("vi-VN")} ngày`;
+      captionEl.textContent = `Bắt đầu từ ngày ${startMidnight.toLocaleDateString("vi-VN")}`;
+    }
+
+    function renderWishes() {
+      const listEl = document.getElementById("wishList");
+      if (!wishesData.length) {
+        listEl.innerHTML = '<div class="empty-state">Chưa có lời nhắn nào. Hãy gửi lời đầu tiên nhé!</div>';
+        return;
+      }
+      listEl.innerHTML = wishesData
+        .map((item) => {
+          const roleClass = item.role === "her" ? "role-her" : "role-his";
+          const hearts = Number(item.hearts || 0);
+          return `
+            <article class="wish-card ${roleClass}" data-id="${item.id}">
+              <div class="wish-meta">
+                <span class="author-badge">${getRoleLabel(item.role)}</span>
+                <span class="wish-time">${formatDateTime(item.createdAt)}</span>
+              </div>
+              <p class="wish-text">${escapeHtml(item.text || "")}</p>
+              <div class="wish-footer">
+                <button type="button" class="heart-btn" data-action="heart" data-id="${item.id}" data-hearts="${hearts}">
+                  <span>❤</span>
+                  <span>${hearts}</span>
+                </button>
+                <button type="button" class="btn-danger" data-action="delete-wish" data-id="${item.id}">Xóa</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderLetters() {
+      const gridEl = document.getElementById("lettersGrid");
+      if (!lettersData.length) {
+        gridEl.innerHTML = '<div class="empty-state">Chưa có bức thư tình nào được lưu.</div>';
+        return;
+      }
+      gridEl.innerHTML = lettersData
+        .map(
+          (item) => `
+            <article class="letter-card" data-action="open-letter" data-id="${item.id}">
+              <div>
+                <h3 class="letter-title">${escapeHtml(item.title || "Bức thư không tiêu đề")}</h3>
+                <p class="letter-preview">${escapeHtml(item.body || "")}</p>
+              </div>
+              <div class="letter-foot">
+                <span>${getRoleLabel(item.role)}</span>
+                <span>${formatDateTime(item.createdAt)}</span>
+              </div>
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    function renderTimeline() {
+      const listEl = document.getElementById("timelineList");
+      if (!timelineData.length) {
+        listEl.innerHTML = '<div class="empty-state">Chưa có cột mốc kỷ niệm nào.</div>';
+        return;
+      }
+      listEl.innerHTML = timelineData
+        .map(
+          (item) => `
+            <article class="milestone-item">
+              <div class="milestone-top">
+                <div>
+                  <div class="milestone-date">${escapeHtml(item.date || "")}</div>
+                  <div class="milestone-title">${escapeHtml(item.title || "")}</div>
+                </div>
+                <button type="button" class="btn-danger" data-action="delete-milestone" data-id="${item.id}">Xóa</button>
+              </div>
+              ${item.note ? `<p class="milestone-note" style="margin-top: 6px;">${escapeHtml(item.note)}</p>` : ""}
+            </article>
+          `
+        )
+        .join("");
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    const sessionRole = readSession();
+    if (!sessionRole) {
+      redirectToLock();
+    } else {
+      currentRole = sessionRole;
+      document.getElementById("roleBadge").textContent = getRoleLabel(currentRole);
+    }
+
+    const configRef = ref(db, "love_vault/config");
+    const wishesRef = ref(db, "love_vault/wishes");
+    const lettersRef = ref(db, "love_vault/letters");
+    const timelineRef = ref(db, "love_vault/timeline");
+
+    onValue(configRef, (snapshot) => {
+      const cfg = snapshot.val();
+      if (!cfg || (!cfg.hisPasscode && !cfg.herPasscode)) {
+        redirectToLock();
+        return;
+      }
+      const validForRole =
+        (currentRole === "his" && cfg.hisPasscode) ||
+        (currentRole === "her" && cfg.herPasscode);
+      if (!validForRole) {
+        redirectToLock();
+        return;
+      }
+
+      currentConfig = cfg;
+      const title = cfg.coupleTitle || "Không Gian Bí Mật Của Hai Đứa";
+      document.title = `${title} — Love Vault`;
+      document.getElementById("coupleTitleDisplay").textContent = title;
+      updateDaysCounter(cfg.startDate || "");
+
+      const titleInput = document.getElementById("coupleTitleInput");
+      const startInput = document.getElementById("startDateInput");
+      const hisInput = document.getElementById("hisPasscodeInput");
+      const herInput = document.getElementById("herPasscodeInput");
+
+      if (document.activeElement !== titleInput) titleInput.value = title;
+      if (document.activeElement !== startInput) startInput.value = cfg.startDate || "";
+      if (document.activeElement !== hisInput) hisInput.value = cfg.hisPasscode || "";
+      if (document.activeElement !== herInput) herInput.value = cfg.herPasscode || "";
+    });
+
+    onValue(wishesRef, (snapshot) => {
+      const val = snapshot.val() || {};
+      wishesData = Object.entries(val)
+        .map(([id, item]) => ({ id, ...item }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderWishes();
+    });
+
+    onValue(lettersRef, (snapshot) => {
+      const val = snapshot.val() || {};
+      lettersData = Object.entries(val)
+        .map(([id, item]) => ({ id, ...item }))
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      renderLetters();
+    });
+
+    onValue(timelineRef, (snapshot) => {
+      const val = snapshot.val() || {};
+      timelineData = Object.entries(val)
+        .map(([id, item]) => ({ id, ...item }))
+        .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+      renderTimeline();
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `panel-${target}`));
+      });
+    });
+
+    document.getElementById("lockVaultBtn").addEventListener("click", redirectToLock);
+
+    document.getElementById("wishForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const input = document.getElementById("wishInput");
+      const text = input.value.trim();
+      if (!text) return;
+      try {
+        await push(wishesRef, {
+          role: currentRole,
+          text,
+          hearts: 0,
+          createdAt: Date.now()
+        });
+        input.value = "";
+        showToast("Đã gửi lời nhắn");
+      } catch (_) {
+        showToast("Không thể gửi lời nhắn lúc này");
+      }
+    });
+
+    document.getElementById("wishList").addEventListener("click", async (e) => {
+      const actionBtn = e.target.closest("[data-action]");
+      if (!actionBtn) return;
+      const action = actionBtn.dataset.action;
+      const id = actionBtn.dataset.id;
+      if (!id) return;
+
+      try {
+        if (action === "heart") {
+          const nextHearts = Number(actionBtn.dataset.hearts || 0) + 1;
+          await set(ref(db, `love_vault/wishes/${id}/hearts`), nextHearts);
+        } else if (action === "delete-wish") {
+          await remove(ref(db, `love_vault/wishes/${id}`));
+          showToast("Đã xóa lời nhắn");
+        }
+      } catch (_) {
+        showToast("Thao tác chưa thành công");
+      }
+    });
+
+    document.getElementById("letterForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const titleInput = document.getElementById("letterTitleInput");
+      const bodyInput = document.getElementById("letterBodyInput");
+      const title = titleInput.value.trim();
+      const body = bodyInput.value.trim();
+      if (!title || !body) return;
+
+      try {
+        await push(lettersRef, {
+          role: currentRole,
+          title,
+          body,
+          createdAt: Date.now()
+        });
+        titleInput.value = "";
+        bodyInput.value = "";
+        showToast("Đã lưu bức thư");
+      } catch (_) {
+        showToast("Không thể lưu bức thư");
+      }
+    });
+
+    const letterModal = document.getElementById("letterModal");
+    document.getElementById("lettersGrid").addEventListener("click", (e) => {
+      const card = e.target.closest('[data-action="open-letter"]');
+      if (!card) return;
+      const letter = lettersData.find((l) => l.id === card.dataset.id);
+      if (!letter) return;
+      activeLetterId = letter.id;
+      document.getElementById("modalLetterTitle").textContent = letter.title || "Bức thư";
+      document.getElementById("modalLetterMeta").textContent = `${getRoleLabel(letter.role)} • ${formatDateTime(letter.createdAt)}`;
+      document.getElementById("modalLetterBody").textContent = letter.body || "";
+      letterModal.classList.add("open");
+      letterModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeLetterModal() {
+      letterModal.classList.remove("open");
+      letterModal.setAttribute("aria-hidden", "true");
+      activeLetterId = null;
+    }
+
+    document.getElementById("closeModalBtn").addEventListener("click", closeLetterModal);
+    letterModal.addEventListener("click", (e) => {
+      if (e.target === letterModal) closeLetterModal();
+    });
+
+    document.getElementById("deleteModalLetterBtn").addEventListener("click", async () => {
+      if (!activeLetterId) return;
+      try {
+        await remove(ref(db, `love_vault/letters/${activeLetterId}`));
+        closeLetterModal();
+        showToast("Đã xóa bức thư");
+      } catch (_) {
+        showToast("Không thể xóa bức thư");
+      }
+    });
+
+    document.getElementById("milestoneForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dateInput = document.getElementById("milestoneDateInput");
+      const titleInput = document.getElementById("milestoneTitleInput");
+      const noteInput = document.getElementById("milestoneNoteInput");
+      const date = dateInput.value;
+      const title = titleInput.value.trim();
+      const note = noteInput.value.trim();
+      if (!date || !title) return;
+
+      try {
+        await push(timelineRef, {
+          date,
+          title,
+          note,
+          role: currentRole,
+          createdAt: Date.now()
+        });
+        dateInput.value = "";
+        titleInput.value = "";
+        noteInput.value = "";
+        showToast("Đã thêm cột mốc kỷ niệm");
+      } catch (_) {
+        showToast("Không thể thêm kỷ niệm");
+      }
+    });
+
+    document.getElementById("timelineList").addEventListener("click", async (e) => {
+      const btn = e.target.closest('[data-action="delete-milestone"]');
+      if (!btn || !btn.dataset.id) return;
+      try {
+        await remove(ref(db, `love_vault/timeline/${btn.dataset.id}`));
+        showToast("Đã xóa kỷ niệm");
+      } catch (_) {
+        showToast("Không thể xóa kỷ niệm");
+      }
+    });
+
+    document.getElementById("settingsForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const coupleTitle = document.getElementById("coupleTitleInput").value.trim();
+      const startDate = document.getElementById("startDateInput").value;
+      const hisPasscode = document.getElementById("hisPasscodeInput").value.trim();
+      const herPasscode = document.getElementById("herPasscodeInput").value.trim();
+
+      if (!hisPasscode || !herPasscode) {
+        showToast("Mật mã của Anh và Em không được để trống");
+        return;
+      }
+
+      try {
+        await update(configRef, {
+          coupleTitle: coupleTitle || "Không Gian Bí Mật Của Hai Đứa",
+          startDate,
+          hisPasscode,
+          herPasscode
+        });
+        showToast("Đã lưu cài đặt");
+      } catch (_) {
+        showToast("Không thể lưu cài đặt");
+      }
+    });
+  </script>
+</body>
+</html>
